@@ -1,6 +1,17 @@
 
-# configure asdf
-. "$(brew --prefix asdf)/libexec/asdf.sh"
+# configure asdf (0.16+ no longer provides asdf.sh)
+ASDF_BIN_DIR="$(brew --prefix asdf)/bin"
+ASDF_SHIMS_DIR="${ASDF_DATA_DIR:-$HOME/.asdf}/shims"
+
+case ":${PATH}:" in
+	*":${ASDF_BIN_DIR}:"*) ;;
+	*) export PATH="${ASDF_BIN_DIR}:${PATH}" ;;
+esac
+
+case ":${PATH}:" in
+	*":${ASDF_SHIMS_DIR}:"*) ;;
+	*) export PATH="${ASDF_SHIMS_DIR}:${PATH}" ;;
+esac
 
 # set bin path and GOPATH for the current Go
 if command -v asdf &> /dev/null && asdf where golang &> /dev/null; then

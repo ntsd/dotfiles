@@ -124,8 +124,8 @@ asdf-packages: asdf
 
 node-packages: asdf-packages
 	# Reshim nodejs to ensure global packages are linked correctly after installation
-	. "/opt/homebrew/opt/asdf/libexec/asdf.sh" && \
-		asdf exec npm install -g $(shell cat install/npmfile) && asdf exec npm install -g $(shell cat runcom/.default-npm-packages)
+	ASDF_BIN="$$(brew --prefix asdf)/bin/asdf" && \
+		"$$ASDF_BIN" exec npm install -g $(shell cat install/npmfile) && "$$ASDF_BIN" exec npm install -g $(shell cat runcom/.default-npm-packages)
 
 test:
 	bats test

@@ -62,3 +62,9 @@ export DOTFILES_DIR DOTFILES_EXTRA_DIR
 
 # Added by Antigravity
 export PATH="/Users/ntsd/.antigravity/antigravity/bin:$PATH"
+
+# SH Agent kit
+export PATH="$HOME/git/salaryhero/vscode-copilot-kit/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/ntsd/.antigravity-ide/antigravity-ide/bin:$PATH"
