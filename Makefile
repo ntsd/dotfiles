@@ -59,17 +59,17 @@ copilot: stow-$(OS)
 .PHONY: copilot-global
 copilot-global: stow-$(OS)
 	@echo "Linking user-level Copilot instructions, chat modes, and agents (advanced)."
-	mkdir -p "$(HOME)/Library/Application Support/Code - Insiders/User/prompts"
-	find "$(HOME)/Library/Application Support/Code - Insiders/User/prompts" -type l -exec rm {} \; || true
+	mkdir -p "$(HOME)/Library/Application Support/Code/User/prompts"
+	find "$(HOME)/Library/Application Support/Code/User/prompts" -type l -exec rm {} \; || true
 	if [ -d "$(DOTFILES_DIR)/config/copilot/chatmodes" ]; then \
 		for FILE in $(DOTFILES_DIR)/config/copilot/chatmodes/*.chatmode.md; do \
-			ln -sf "$$FILE" "$(HOME)/Library/Application Support/Code - Insiders/User/prompts/$$(basename $$FILE)"; \
+			ln -sf "$$FILE" "$(HOME)/Library/Application Support/Code/User/prompts/$$(basename $$FILE)"; \
 		done; \
 		echo "✓ Linked user-level chat modes"; \
 	fi
 	if [ -d "$(DOTFILES_DIR)/config/copilot/agents" ]; then \
 		for FILE in $(DOTFILES_DIR)/config/copilot/agents/*.agent.md; do \
-			ln -sf "$$FILE" "$(HOME)/Library/Application Support/Code - Insiders/User/prompts/$$(basename $$FILE)"; \
+			ln -sf "$$FILE" "$(HOME)/Library/Application Support/Code/User/prompts/$$(basename $$FILE)"; \
 		done; \
 		echo "✓ Linked custom agent files"; \
 	fi

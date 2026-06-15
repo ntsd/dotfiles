@@ -72,7 +72,7 @@ Located in `.github/chatmodes/`:
 
 ### Optional User-Level (Global) Linking
 
-Make them available in all VS Code (Insiders) workspaces:
+Make them available in all VS Code workspaces:
 
 ```bash
 make copilot-global
