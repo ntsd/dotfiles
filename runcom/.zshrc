@@ -68,3 +68,6 @@ export PATH="$HOME/git/salaryhero/vscode-copilot-kit/bin:$PATH"
 
 # Added by Antigravity IDE
 export PATH="/Users/ntsd/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# path for local user binaries
+export PATH="$HOME/.local/bin:$PATH"
