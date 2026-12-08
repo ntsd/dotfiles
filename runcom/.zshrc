@@ -2,9 +2,6 @@
 
 [ -z "$PS1" ] && return
 
-# Kiro CLI pre block. Keep at the top of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
-
 # Resolve DOTFILES_DIR (assuming ~/.dotfiles on distros without readlink and/or $BASH_SOURCE/$0)
 
 READLINK=$(which greadlink 2>/dev/null || which readlink)
@@ -57,14 +54,8 @@ export DOTFILES_DIR DOTFILES_EXTRA_DIR
 # VS Code terminal integration
 [[ "$TERM_PROGRAM" == "vscode" ]] && . "$(code --locate-shell-integration-path zsh)"
 
-# Kiro CLI post block. Keep at the bottom of this file.
-[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
-
 # Added by Antigravity
 export PATH="/Users/ntsd/.antigravity/antigravity/bin:$PATH"
-
-# SH Agent kit
-export PATH="$HOME/git/salaryhero/vscode-copilot-kit/bin:$PATH"
 
 # Added by Antigravity IDE
 export PATH="/Users/ntsd/.antigravity-ide/antigravity-ide/bin:$PATH"
