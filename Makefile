@@ -115,7 +115,7 @@ brew-packages: brew
 
 cask-apps: brew
 	brew bundle --file=$(DOTFILES_DIR)/install/Caskfile || true
-	for EXT in $$(cat install/VSCodefile); do code-insiders --install-extension $$EXT; done
+	for EXT in $$(cat install/VSCodefile); do code --install-extension $$EXT; done
 
 asdf-packages: asdf
 	cd $(DOTFILES_DIR)/runcom && \
