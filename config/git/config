@@ -108,3 +108,6 @@
 # include config if the path for company repo
 [includeIf "gitdir/i:salaryhero/"]
     path = config.salaryhero
+# include config if the path for sh-agentic repos (base clones and run worktrees)
+[includeIf "gitdir/i:.sh-agentic/"]
+    path = config.salaryhero
